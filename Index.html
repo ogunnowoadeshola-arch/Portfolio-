@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adeshola Ogunnowo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --g: #C9A84C;
+    --dark: #1A1714;
+    --cream: #F6F1E9;
+    --mid: #8B7355;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+  .pf { font-family: 'Playfair Display', Georgia, serif; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-thumb { background: var(--g); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(246,241,233,0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+  }
+  .nav-inner {
+    padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--dark); }
+  .nav-logo em { color: var(--g); font-style: italic; }
+  .hamburger {
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; color: var(--dark); padding: 4px 8px; line-height: 1;
+  }
+  .mobile-menu {
+    display: none; background: var(--dark);
+    padding: 16px 20px 28px; flex-direction: column; gap: 16px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu button {
+    background: none; border: none; cursor: pointer;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(246,241,233,0.7); font-weight: 400;
+    font-family: 'Poppins', sans-serif; text-align: left; padding: 4px 0;
+  }
+
+  /* BUTTONS */
+  .gbtn {
+    display: inline-block; background: var(--g); color: var(--dark);
+    border: none; cursor: pointer; padding: 13px 26px;
+    font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.2s;
+  }
+  .gbtn:hover { background: #E8D5A3; }
+  .obtn {
+    display: inline-block; background: none;
+    border: 1px solid rgba(201,168,76,0.5); color: var(--g);
+    cursor: pointer; padding: 13px 26px;
+    font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero-dark {
+    background: var(--dark); padding: 60px 20px 52px; margin-top: 56px;
+  }
+  .hero-tag {
+    font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--g); margin-bottom: 22px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag span { width: 24px; height: 1px; background: var(--g); display: inline-block; flex-shrink: 0; }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(34px,9vw,64px); font-weight: 400; color: var(--cream); line-height: 1.1; margin-bottom: 20px; }
+  .hero-h1 em { color: var(--g); }
+  .hero-p { font-size: 13px; line-height: 1.95; color: rgba(246,241,233,0.55); max-width: 500px; margin-bottom: 36px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* STATS */
+  .stats-wrap { background: var(--cream); padding: 40px 20px 48px; }
+  .stats-label { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; font-weight: 500; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .stat-card {
+    background: var(--white); padding: 24px 18px;
+    border-bottom: 3px solid transparent; transition: border-color 0.25s;
+  }
+  .stat-card:hover { border-bottom-color: var(--g); }
+  .stat-val { font-family: 'Playfair Display', serif; font-size: clamp(28px,6vw,42px); font-weight: 700; color: var(--dark); line-height: 1; }
+  .stat-lbl { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-top: 7px; font-weight: 500; }
+
+  /* SECTION HEADER */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .sec-num { font-family: 'Playfair Display', serif; font-size: 12px; color: var(--g); font-style: italic; flex-shrink: 0; }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(24px,5.5vw,40px); font-weight: 400; line-height: 1.1; }
+  .sec-line { flex: 1; height: 1px; background: linear-gradient(to right, rgba(201,168,76,0.35), transparent); }
+  .light { color: var(--cream); }
+
+  /* SERVICES */
+  #services { background: var(--dark); padding: 64px 20px; }
+  .svc-list { display: flex; flex-direction: column; gap: 3px; }
+  .svc-card { border: 1px solid rgba(201,168,76,0.15); padding: 32px 20px; transition: border-color 0.3s, background 0.3s; }
+  .svc-card:hover { border-color: rgba(201,168,76,0.45); background: rgba(201,168,76,0.04); }
+  .svc-icon { font-size: 26px; margin-bottom: 16px; }
+  .svc-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--g); margin-bottom: 10px; font-weight: 400; }
+  .svc-desc { font-size: 12px; color: rgba(246,241,233,0.5); line-height: 1.85; margin-bottom: 18px; font-weight: 300; }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .svc-tag { font-size: 10px; color: rgba(246,241,233,0.45); background: rgba(201,168,76,0.1); padding: 5px 10px; }
+
+  /* RESULTS */
+  #results { background: var(--white); padding: 64px 20px; }
+  .result-list { display: flex; flex-direction: column; gap: 20px; }
+  .result-card { border-left: 4px solid var(--g); padding: 24px 18px; background: var(--cream); transition: transform 0.25s, box-shadow 0.25s; }
+  .result-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.09); }
+  .result-client { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--g); margin-bottom: 8px; font-weight: 600; }
+  .result-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; margin-bottom: 18px; line-height: 1.45; }
+  .metrics-row { display: flex; border-top: 1px solid rgba(201,168,76,0.22); border-bottom: 1px solid rgba(201,168,76,0.22); padding: 14px 0; margin-bottom: 16px; }
+  .metric { flex: 1; }
+  .metric:not(:last-child) { border-right: 1px solid rgba(201,168,76,0.18); padding-right: 10px; }
+  .metric:not(:first-child) { padding-left: 10px; }
+  .metric-val { font-family: 'Playfair Display', serif; font-size: clamp(18px,4vw,24px); font-weight: 700; color: var(--dark); line-height: 1; }
+  .metric-lbl { font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-top: 4px; font-weight: 500; }
+  .result-desc { font-size: 12px; line-height: 1.85; color: var(--mid); font-weight: 300; }
+
+  /* TOOLS */
+  #tools { background: var(--cream); padding: 64px 20px; }
+  .tools-sub { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+  .ai-tools { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 32px; }
+  .ai-tag { background: var(--dark); padding: 12px 16px; font-size: 11px; color: var(--g); font-weight: 500; }
+  .gen-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 3px; }
+  .tool-card { background: var(--white); padding: 14px; cursor: default; transition: background 0.25s; }
+  .tool-card:hover { background: var(--dark); }
+  .tool-card:hover .tool-name { color: var(--g); }
+  .tool-card:hover .tool-cat { color: rgba(201,168,76,0.5); }
+  .tool-name { font-size: 11px; color: var(--dark); font-weight: 500; transition: color 0.25s; }
+  .tool-cat { font-size: 8px; color: var(--mid); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; transition: color 0.25s; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--dark); padding: 64px 20px; }
+  .testi-list { display: flex; flex-direction: column; gap: 3px; }
+  .testi-card { border: 1px solid rgba(201,168,76,0.18); padding: 32px 20px; }
+  .testi-quote-mark { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--g); opacity: 0.25; line-height: 0.8; margin-bottom: 14px; }
+  .testi-text { font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: rgba(246,241,233,0.85); line-height: 1.75; margin-bottom: 20px; }
+  .testi-source { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--g); font-weight: 600; }
+
+  /* CONTACT */
+  .contact-dark { background: var(--dark); padding: 64px 20px; }
+  .contact-h2a { font-family: 'Playfair Display', serif; font-size: clamp(28px,7vw,48px); font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+  .contact-h2b { font-family: 'Playfair Display', serif; font-size: clamp(28px,7vw,48px); font-weight: 400; color: var(--g); font-style: italic; margin-bottom: 24px; }
+  .contact-p { font-size: 12px; line-height: 1.9; color: rgba(246,241,233,0.5); margin-bottom: 32px; font-weight: 300; }
+  .contact-items { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 12px; }
+  .contact-icon { width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.28); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .contact-val { font-size: 12px; color: rgba(246,241,233,0.58); font-weight: 300; padding-top: 8px; word-break: break-word; overflow-wrap: anywhere; transition: color 0.2s; }
+  .contact-val:hover { color: var(--g); }
+
+  .contact-cream { background: var(--cream); padding: 56px 20px; }
+  .services-h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px,5vw,36px); font-weight: 400; margin-bottom: 10px; }
+  .services-p { font-size: 12px; color: var(--mid); margin-bottom: 24px; font-weight: 300; line-height: 1.75; }
+  .service-list { display: flex; flex-direction: column; gap: 8px; }
+  .service-item {
+    padding: 18px; background: var(--white);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .service-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .service-item.featured { background: var(--dark); border: none; }
+  .service-item-label { font-size: 13px; font-weight: 500; color: var(--dark); }
+  .service-item.featured .service-item-label { color: var(--cream); }
+  .service-item-desc { font-size: 10px; color: var(--mid); margin-top: 3px; }
+  .service-item.featured .service-item-desc { color: rgba(246,241,233,0.45); }
+  .service-arrow { color: var(--g); font-size: 20px; flex-shrink: 0; line-height: 1; }
+  .pricing-note { font-size: 11px; color: var(--mid); margin-top: 16px; font-style: italic; }
+
+  /* FOOTER */
+  footer { background: var(--dark); border-top: 1px solid rgba(201,168,76,0.14); padding: 24px 20px; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--g); font-style: italic; margin-bottom: 6px; }
+  .footer-sub { font-size: 9px; color: rgba(246,241,233,0.28); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* FADE IN */
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Adeshola <em>Ogunnowo</em></div>
+    <button class="hamburger" onclick="toggleMenu()" id="ham-btn">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button onclick="goTo('services')">Services</button>
+    <button onclick="goTo('results')">Results</button>
+    <button onclick="goTo('testimonials')">Reviews</button>
+    <button onclick="goTo('contact')">Work With a Creative</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-dark fade">
+  <div class="hero-tag"><span></span> Nigeria, Remote</div>
+  <h1 class="hero-h1">Growing Channels.<br><em>Building Communities.</em></h1>
+  <p class="hero-p">I help creators and business owners grow their YouTube channels using AI tools, manage online communities, and build a consistent social media presence.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="gbtn">Work With a Creative →</a>
+    <a href="#results" class="obtn">See My Work</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-wrap">
+  <div class="stats-label">Proven Results</div>
+  <div class="stats-grid">
+    <div class="stat-card fade"><div class="stat-val">96K+</div><div class="stat-lbl">Views in 2 Weeks</div></div>
+    <div class="stat-card fade"><div class="stat-val">120K</div><div class="stat-lbl">Peak Monthly Views</div></div>
+    <div class="stat-card fade"><div class="stat-val">1241%</div><div class="stat-lbl">TikTok Growth</div></div>
+    <div class="stat-card fade"><div class="stat-val">9mo</div><div class="stat-lbl">Client Retained</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-head fade">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title light">What I Do</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="svc-list">
+    <div class="svc-card fade">
+      <div class="svc-icon">🎬</div>
+      <div class="svc-name">YouTube Channel Management</div>
+      <div class="svc-desc">I build and grow faceless YouTube channels using AI tools, from ideation to publishing.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">AI video creation and editing</span>
+        <span class="svc-tag">Script writing and voiceover</span>
+        <span class="svc-tag">Thumbnail strategy</span>
+        <span class="svc-tag">SEO optimization</span>
+        <span class="svc-tag">Analytics tracking</span>
+        <span class="svc-tag">Content calendar management</span>
+      </div>
+    </div>
+    <div class="svc-card fade">
+      <div class="svc-icon">💬</div>
+      <div class="svc-name">Community Management</div>
+      <div class="svc-desc">Your audience feels seen, heard and engaged. I handle all comments and DMs in your brand voice.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">Comment moderation and replies</span>
+        <span class="svc-tag">DM management</span>
+        <span class="svc-tag">Follower engagement</span>
+        <span class="svc-tag">Brand voice consistency</span>
+        <span class="svc-tag">Birthday and milestone tracking</span>
+        <span class="svc-tag">Audience relationship building</span>
+      </div>
+    </div>
+    <div class="svc-card fade">
+      <div class="svc-icon">📱</div>
+      <div class="svc-name">Social Media Management</div>
+      <div class="svc-desc">Full management of your social platforms, strategy, content, posting and growth.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">Instagram and TikTok management</span>
+        <span class="svc-tag">Content calendar creation</span>
+        <span class="svc-tag">Caption and hashtag strategy</span>
+        <span class="svc-tag">Profile optimization</span>
+        <span class="svc-tag">Graphic design with Canva</span>
+        <span class="svc-tag">Monthly reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="sec-head fade">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Proven Results</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="result-list">
+    <div class="result-card fade">
+      <div class="result-client">Client 01, YouTube Management</div>
+      <div class="result-title">Faceless YouTube Channel, Cat and Animation Niche</div>
+      <div class="metrics-row">
+        <div class="metric"><div class="metric-val">96K</div><div class="metric-lbl">Views/2wks</div></div>
+        <div class="metric"><div class="metric-val">120K</div><div class="metric-lbl">Monthly Peak</div></div>
+        <div class="metric"><div class="metric-val">9mo</div><div class="metric-lbl">Retained</div></div>
+      </div>
+      <div class="result-desc">Managed a faceless YouTube channel for 9 months using Hailuo AI, Kling AI, ElevenLabs and Whisk. Grew the channel from near zero to over 120K monthly views.</div>
+    </div>
+    <div class="result-card fade">
+      <div class="result-client">Client 02, TikTok Management</div>
+      <div class="result-title">Church TikTok, CCC Anuoluwapo Central Parish</div>
+      <div class="metrics-row">
+        <div class="metric"><div class="metric-val">24K</div><div class="metric-lbl">Post Views</div></div>
+        <div class="metric"><div class="metric-val">1241%</div><div class="metric-lbl">Views Growth</div></div>
+        <div class="metric"><div class="metric-val">881%</div><div class="metric-lbl">Shares</div></div>
+      </div>
+      <div class="result-desc">Set up and managed TikTok account from scratch May to September. Grew from zero to 24K views with 1241% increase in reach.</div>
+    </div>
+    <div class="result-card fade">
+      <div class="result-client">Client 03, Community Management</div>
+      <div class="result-title">LinkedIn Community, 22K+ Follower Account</div>
+      <div class="metrics-row">
+        <div class="metric"><div class="metric-val">22K+</div><div class="metric-lbl">Followers</div></div>
+        <div class="metric"><div class="metric-val">100%</div><div class="metric-lbl">Response Rate</div></div>
+        <div class="metric"><div class="metric-val">★★★★★</div><div class="metric-lbl">Rating</div></div>
+      </div>
+      <div class="result-desc">Managed comment section and DMs for a LinkedIn creator with 22K+ followers. Client asked if AI was being used, the responses were that good.</div>
+    </div>
+    <div class="result-card fade">
+      <div class="result-client">Client 04, Instagram Strategy</div>
+      <div class="result-title">Brand Revamp, Cakes by Olubeth</div>
+      <div class="metrics-row">
+        <div class="metric"><div class="metric-val">Full</div><div class="metric-lbl">Audit Done</div></div>
+        <div class="metric"><div class="metric-val">1mo</div><div class="metric-lbl">Duration</div></div>
+        <div class="metric"><div class="metric-val">Hired</div><div class="metric-lbl">After Trial</div></div>
+      </div>
+      <div class="result-desc">Full Instagram audit, redesigned highlight covers, rewrote bio, and created a 1 month content calendar with 7 posts per week.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="sec-head fade">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Tools and Tech</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="fade">
+    <div class="tools-sub" style="color: var(--g);">AI Tools</div>
+    <div class="ai-tools">
+      <div class="ai-tag">Hailuo AI</div>
+      <div class="ai-tag">Whisk AI</div>
+      <div class="ai-tag">Grok AI</div>
+      <div class="ai-tag">Kling AI</div>
+      <div class="ai-tag">ElevenLabs</div>
+    </div>
+    <div class="tools-sub" style="color: var(--mid);">General Tools</div>
+    <div class="gen-tools">
+      <div class="tool-card"><div class="tool-name">🎬 CapCut</div><div class="tool-cat">Video Editing</div></div>
+      <div class="tool-card"><div class="tool-name">🎨 Canva</div><div class="tool-cat">Design</div></div>
+      <div class="tool-card"><div class="tool-name">📘 Meta Business Suite</div><div class="tool-cat">Social Media</div></div>
+      <div class="tool-card"><div class="tool-name">📅 Buffer</div><div class="tool-cat">Scheduling</div></div>
+      <div class="tool-card"><div class="tool-name">🗓️ Later</div><div class="tool-cat">Scheduling</div></div>
+      <div class="tool-card"><div class="tool-name">▶️ YouTube Studio</div><div class="tool-cat">Analytics</div></div>
+      <div class="tool-card"><div class="tool-name">🎵 TikTok Studio</div><div class="tool-cat">Analytics</div></div>
+      <div class="tool-card"><div class="tool-name">🦉 Hootsuite</div><div class="tool-cat">Social Media</div></div>
+      <div class="tool-card"><div class="tool-name">📝 Notion</div><div class="tool-cat">Planning</div></div>
+      <div class="tool-card"><div class="tool-name">📊 Google Analytics</div><div class="tool-cat">Analytics</div></div>
+      <div class="tool-card"><div class="tool-name">📋 Trello</div><div class="tool-cat">Project Mgmt</div></div>
+      <div class="tool-card"><div class="tool-name">💼 Google Workspace</div><div class="tool-cat">Admin</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec-head fade">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title light">What Clients Say</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="testi-list">
+    <div class="testi-card fade">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-text">How have we gotten 120K views already and it's still the 20th. Welldone!!</div>
+      <div class="testi-source">Neepha, YouTube Client</div>
+    </div>
+    <div class="testi-card fade">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-text">Guess the channel is coming out of low views prison. Made my day too.</div>
+      <div class="testi-source">Neepha, YouTube Client</div>
+    </div>
+    <div class="testi-card fade">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-text">Just went through the comments and woah!! It's official, you are hired.</div>
+      <div class="testi-source">Community Management Client</div>
+    </div>
+    <div class="testi-card fade">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-text">Are you using AI? The responses too good. Girl!</div>
+      <div class="testi-source">LinkedIn Community Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-dark fade">
+    <div class="contact-h2a">Let's Work</div>
+    <div class="contact-h2b">Together</div>
+    <p class="contact-p">Ready to grow your YouTube channel, manage your community, or take your social media to the next level? Reach out.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <a href="mailto:workwithzainabogunnowo@gmail.com" class="contact-val">workwithzainabogunnowo@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <a href="tel:+2349061564262" class="contact-val">+234 9061564262</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <span class="contact-val" style="cursor:default;">Lagos, Nigeria, Available Remotely</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-cream fade">
+    <div class="services-h2">Services</div>
+    <p class="services-p">Every project is different. Reach out and let's figure out what works best for you.</p>
+    <div class="service-list">
+      <div class="service-item">
+        <div><div class="service-item-label">YouTube Channel Management</div><div class="service-item-desc">Faceless content and AI tools</div></div>
+        <div class="service-arrow">›</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-item-label">Community Management</div><div class="service-item-desc">Comments, DMs and engagement</div></div>
+        <div class="service-arrow">›</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-item-label">Social Media Management</div><div class="service-item-desc">Full platform strategy and posting</div></div>
+        <div class="service-arrow">›</div>
+      </div>
+      <div class="service-item featured">
+        <div><div class="service-item-label">Full Package</div><div class="service-item-desc">All three, best value</div></div>
+        <div class="service-arrow">›</div>
+      </div>
+    </div>
+    <p class="pricing-note">DM or email to discuss pricing, every project is unique.</p>
+    <a href="mailto:workwithzainabogunnowo@gmail.com" class="gbtn" style="margin-top: 28px; display: inline-block;">Email Me Now →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Adeshola Ogunnowo</div>
+  <div class="footer-sub">YouTube Manager, Community Manager, Social Media Strategist</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('ham-btn');
+    menu.classList.toggle('open');
+    btn.textContent = menu.classList.contains('open') ? '✕' : '☰';
+  }
+
+  function goTo(id) {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('ham-btn').textContent = '☰';
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
